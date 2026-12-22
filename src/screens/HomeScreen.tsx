@@ -32,13 +32,21 @@ function OnlineCard() {
       accessibilityState={{ checked: online, busy }}
       onPress={() => setOnline(!online)}
       disabled={busy}
-      style={{ backgroundColor: online ? c.success : c.navy, borderRadius: radius.card, padding: space.xl, gap: 4 }}
+      style={{ backgroundColor: online ? c.success : c.navy, borderRadius: radius.card, padding: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md }}
     >
-      <T v="h2" style={{ color: '#fff' }}>
-        {busy ? 'Aguarde…' : online ? 'Você está online' : 'Você está offline'}
-      </T>
-      <T style={{ color: 'rgba(255,255,255,0.85)' }}>{online ? 'Recebendo corridas perto de você. Toque para sair.' : 'Toque para começar a receber corridas.'}</T>
-      {online && connection !== 'live' && <T v="small" style={{ color: '#fff' }}>Reconectando…</T>}
+      {/* indicador do estado, como o botão de ligar do site */}
+      <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 3, borderColor: '#fff', backgroundColor: online ? '#fff' : 'transparent' }} />
+      </View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <T v="h2" style={{ color: '#fff' }}>
+          {busy ? 'Aguarde…' : online ? 'Você está online' : 'Você está offline'}
+        </T>
+        <T v="small" style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14, lineHeight: 20 }}>
+          {online ? 'Recebendo corridas perto de você. Toque para sair.' : 'Toque para começar a receber corridas.'}
+        </T>
+        {online && connection !== 'live' && <T v="small" style={{ color: '#fff' }}>Reconectando…</T>}
+      </View>
     </Pressable>
   );
 }
@@ -129,11 +137,11 @@ function DeliveryCard({ o }: { o: Order }) {
 
   return (
     <Card>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.md }}>
         <T v="h1" style={{ fontFamily: font.heavy }}>
           #{o.number}
         </T>
-        <T v="label">{money(o.courierFeeCents ?? 0)}</T>
+        <Badge label={money(o.courierFeeCents ?? 0)} tone="success" />
       </View>
       {toStore ? (
         <View style={{ gap: 2 }}>
@@ -154,7 +162,7 @@ function DeliveryCard({ o }: { o: Order }) {
           <T v="label">{eta.durationMin} min</T> até {toStore ? 'a loja' : 'a cliente'}, {km(eta.distanceKm)} pelo caminho
         </T>
       )}
-      <ButtonRow>
+      <ButtonRow align="start">
         <Button size="sm" variant="outline" title="Abrir rota" onPress={() => openRoute(target.lat, target.lng)} />
         {(toStore ? o.store.phone : o.customer?.phone) && <Button size="sm" variant="outline" title={toStore ? 'Ligar p/ loja' : 'Ligar p/ cliente'} onPress={() => Linking.openURL(`tel:${(toStore ? o.store.phone : o.customer?.phone)!.replace(/[^\d+]/g, '')}`)} />}
       </ButtonRow>

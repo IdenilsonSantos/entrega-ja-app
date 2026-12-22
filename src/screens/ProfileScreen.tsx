@@ -52,8 +52,10 @@ export function ProfileScreen() {
       </Card>
 
       <Card>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <T v="h3">Veículo e documentos</T>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.md }}>
+          <T v="h3" style={{ flex: 1 }}>
+            Veículo e documentos
+          </T>
           {plate && v.vehiclePlate.length >= 7 && <Plate plate={v.vehiclePlate.toUpperCase()} />}
         </View>
         {missing.length > 0 && <Alert tone="warn">{`Para ficar online, preencha: ${missing.map((m) => MISSING[m] ?? m).join(', ')}.`}</Alert>}
