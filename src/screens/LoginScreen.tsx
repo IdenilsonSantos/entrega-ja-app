@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Alert, Button, Field, Link, T, space, usePalette } from '../ds';
 import { useSession } from '../features/session';
@@ -43,9 +43,13 @@ export function LoginScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: c.navy }}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <View style={{ flex: 1, justifyContent: 'flex-end', padding: space.xl, gap: 6 }}>
-          <T v="label" style={{ color: '#FF7622' }}>
-            Entrega Já
-          </T>
+          {/* marca do app no topo do bloco escuro, para a tela não abrir vazia */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: space.lg }}>
+            <Image source={require('../../assets/icon.png')} style={{ width: 44, height: 44, borderRadius: 12 }} accessibilityIgnoresInvertColors />
+            <T v="h3" style={{ color: '#fff' }}>
+              Entrega Já
+            </T>
+          </View>
           <T v="title" style={{ color: '#fff' }}>
             Entregador
           </T>

@@ -41,10 +41,13 @@ function Tabs() {
           return (
             <Pressable key={t.key} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => setTab(t.key)} style={{ flex: 1, height: 60, alignItems: 'center', justifyContent: 'center', gap: 4 }}>
               <View style={{ width: 22, height: 3, borderRadius: 2, backgroundColor: active ? c.primary : 'transparent' }} />
-              <Text style={{ fontFamily: font.bold, fontSize: 12, color: active ? c.primaryText : c.muted }}>
-                {t.label}
-                {dot ? ' •' : ''}
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                <Text numberOfLines={1} style={{ fontFamily: font.bold, fontSize: 12, color: active ? c.primaryText : c.muted }}>
+                  {t.label}
+                </Text>
+                {/* aviso de corrida em andamento: bolinha da marca ao lado do nome, não um "•" no texto */}
+                {dot ? <View accessibilityLabel="corrida em andamento" style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: c.primary }} /> : null}
+              </View>
             </Pressable>
           );
         })}

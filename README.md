@@ -69,9 +69,9 @@ src/
 fonte Sen, cantos 6/10/14/18), com modo escuro. Os componentes ficam em `src/ds/index.tsx`:
 
 - texto: `T`;
-- ações: `Button` (lg só para a ação única; botões lado a lado vão em `ButtonRow`, com a mesma largura), `Link`;
-- superfícies: `Card`, `Alert`, `Badge`, `Plate`, `Stat`, `Empty`, `Divider`;
-- formulário: `Field`, `SwitchRow`, `Choice`;
+- ações: `Button` (lg só para a ação única; sozinho na linha, ocupa a largura toda), `ButtonRow` (botões lado a lado no tamanho do texto, à direita ou com `align="start"`), `Link`;
+- superfícies: `Card`, `Alert`, `Badge`, `Plate`, `Stat` (valor numa linha só: a fonte diminui em tela estreita em vez de quebrar), `Empty`, `Divider`;
+- formulário: `Field`, `SwitchRow`, `Choice` (as opções dividem a linha, sem sobra no fim);
 - tela: `Screen`, `Loading`.
 
 ## Ícone e marca

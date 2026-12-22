@@ -41,7 +41,7 @@ export function T({ v = 'body', color, style, ...rest }: TextProps & { v?: Varia
 type BtnVariant = 'primary' | 'outline' | 'ghost' | 'dark' | 'success' | 'danger';
 /**
  * Alturas: lg 56 (ação única no fim da tela), md 48 (padrão e botões lado a lado), sm 40.
- * Botões lado a lado vão dentro de <ButtonRow>, que dá a mesma largura a todos.
+ * Botões lado a lado vão dentro de <ButtonRow>: ficam no tamanho do texto; sozinho, o botão ocupa a linha.
  */
 const HEIGHT = { sm: 40, md: 48, lg: size.cta };
 export function Button({ title, onPress, variant = 'primary', loading, disabled, style, size: s = 'md' }: { title: string; onPress: () => void; variant?: BtnVariant; loading?: boolean; disabled?: boolean; style?: StyleProp<ViewStyle>; size?: 'sm' | 'md' | 'lg' }) {
@@ -70,9 +70,17 @@ export function Button({ title, onPress, variant = 'primary', loading, disabled,
   );
 }
 
-/** Botões lado a lado com a mesma largura */
-export function ButtonRow({ children }: { children: ReactNode }) {
-  return <View style={{ flexDirection: 'row', gap: space.sm }}>{Array.isArray(children) ? children.filter(Boolean).map((ch, i) => <View key={i} style={{ flex: 1 }}>{ch}</View>) : <View style={{ flex: 1 }}>{children}</View>}</View>;
+/** Botões lado a lado no tamanho do texto, à direita: só crescem quando estão sozinhos na linha */
+export function ButtonRow({ children, align = 'end' }: { children: ReactNode; align?: 'start' | 'end' }) {
+  const items = (Array.isArray(children) ? children : [children]).filter(Boolean);
+  if (items.length === 1) return <View>{items[0]}</View>;
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: align === 'start' ? 'flex-start' : 'flex-end', gap: space.sm }}>
+      {items.map((ch, i) => (
+        <View key={i}>{ch}</View>
+      ))}
+    </View>
+  );
 }
 
 export function Link({ title, onPress, color = 'primaryText' }: { title: string; onPress: () => void; color?: keyof Palette }) {
@@ -121,7 +129,7 @@ export function Alert({ tone = 'info', title, children }: { tone?: Tone; title?:
 /** Placa no padrão Mercosul */
 export function Plate({ plate }: { plate: string }) {
   return (
-    <View accessibilityLabel={`Placa ${plate}`} style={{ width: 104, borderWidth: 2, borderColor: '#181C2E', borderRadius: 5, overflow: 'hidden', backgroundColor: '#fff' }}>
+    <View accessibilityLabel={`Placa ${plate}`} style={{ width: 104, flexShrink: 0, borderWidth: 2, borderColor: '#181C2E', borderRadius: 5, overflow: 'hidden', backgroundColor: '#fff' }}>
       <Text style={{ backgroundColor: '#1C3F94', color: '#fff', fontSize: 7, letterSpacing: 2, textAlign: 'center', fontFamily: font.bold, paddingVertical: 1 }}>BRASIL</Text>
       <Text style={{ color: '#111', fontSize: 17, letterSpacing: 1.5, textAlign: 'center', fontFamily: font.heavy, paddingVertical: 3 }}>{plate}</Text>
     </View>
@@ -132,7 +140,8 @@ export function Stat({ label, value, hint }: { label: string; value: string; hin
   return (
     <Card style={{ flex: 1, gap: 4 }}>
       <T v="small">{label}</T>
-      <T v="h1" style={{ fontFamily: font.heavy, fontVariant: ['tabular-nums'] }}>
+      {/* valor numa linha só: em tela estreita a fonte diminui em vez de quebrar "R$ 1.234,56" */}
+      <T v="h1" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: font.heavy, fontVariant: ['tabular-nums'] }}>
         {value}
       </T>
       {hint && <T v="small">{hint}</T>}
@@ -200,9 +209,9 @@ export function Choice({ label, selected, onPress }: { label: string; selected: 
       accessibilityRole="radio"
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={{ paddingHorizontal: space.lg, height: 44, justifyContent: 'center', borderRadius: radius.field, borderWidth: 1.5, borderColor: selected ? c.primary : c.line, backgroundColor: selected ? c.primarySoft : c.surface }}
+      style={{ flexGrow: 1, flexBasis: '30%', paddingHorizontal: space.md, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.field, borderWidth: 1.5, borderColor: selected ? c.primary : c.line, backgroundColor: selected ? c.primarySoft : c.surface }}
     >
-      <T v="label" color={selected ? 'primaryText' : 'ink'}>
+      <T v="label" numberOfLines={1} color={selected ? 'primaryText' : 'ink'}>
         {label}
       </T>
     </Pressable>
